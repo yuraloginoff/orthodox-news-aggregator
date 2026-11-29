@@ -1,26 +1,30 @@
 /* `xs` returns only a ruleset and no media query */
+.logo em,
+.logo span {
+    display: none;
+}
+
+.filter-group { flex: 2;}
+.filter-group.filter-group_sources { flex: 4; }
 
 /* `sm` applies to x-small devices (portrait phones, less than 576px) */
-@media (min-width: 575.98px) {
-
-}
+@media (min-width: 575.98px) {}
 
 /* `md` applies to small devices (landscape phones, less than 768px) */
 @media (min-width: 767.98px) {
+    .logo em, .logo span {
+        display: inline; }
+
+    .filter-group { flex: 1;}
+    .filter-group.filter-group_sources { flex: 2; }
 
 }
 
 /* `lg` applies to medium devices (tablets, less than 992px) */
-@media (min-width: 991.98px) {
-
-}
+@media (min-width: 991.98px) {}
 
 /* `xl` applies to large devices (desktops, less than 1200px) */
-@media (min-width: 1199.98px) {
-
-}
+@media (min-width: 1199.98px) {}
 
 /* `xxl` applies to x-large devices (large desktops, less than 1400px) */
-@media (min-width: 1399.98px) {
-
-}
+@media (min-width: 1399.98px) {}

@@ -1,3 +1,6 @@
+@import url('mq.css');
+
+
 :root {
   --oc-gray-0: #f8f9fa;
   --oc-gray-1: #f1f3f5;
@@ -358,8 +361,6 @@ header {
 }
 
 
-
-
 .filters {
   max-width: var(--content-default);
   margin-inline: auto;
@@ -367,8 +368,9 @@ header {
 }
 
 .filters__row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
   gap: var(--space-4);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
