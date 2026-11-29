@@ -628,7 +628,7 @@ button {
 }
 
 .about h2 {
-  margin-bottom: 1.4rem;
+  margin: 1.4rem 0;
 }
 
 .about .sources-list {
