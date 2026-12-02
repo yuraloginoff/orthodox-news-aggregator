@@ -197,12 +197,14 @@ input {
   transition: color var(--transition-interactive), background var(--transition-interactive), border-color var(--transition-interactive), box-shadow var(--transition-interactive);
 }
 
+a,
 a.plain-link {
   text-decoration: underline;
   color: var(--color-text);
   text-underline-offset: 5px;
 }
 
+a:hover,
 a.plain-link:hover {
   text-decoration: none;
   color: var(--color-primary);
