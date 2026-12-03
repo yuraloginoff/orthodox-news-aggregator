@@ -575,7 +575,7 @@ header {
 .pager {
   max-width: var(--content-default);
   margin-inline: auto;
-  padding: 0 var(--space-4) var(--space-16);
+  padding: var(--space-8) var(--space-4) ;
   display: flex;
   align-items: center;
   justify-content: center;
