@@ -6,7 +6,8 @@
       "url": "https://moseparh.ru/cat/news/feed",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "high"
+      "priority": "high",
+      "enabled": false
     },
     {
       "id": "R2",
@@ -32,7 +33,8 @@
       "url": "https://odinceparh.ru/rss",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "medium"
+      "priority": "medium",
+      "enabled": false
     },
     {
       "id": "R5",
@@ -40,7 +42,8 @@
       "url": "https://podolskeparh.ru/feed/",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "medium"
+      "priority": "medium",
+      "enabled": false
     },
     {
       "id": "R6",
@@ -48,7 +51,8 @@
       "url": "https://eparhsp.ru/feed/",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "medium"
+      "priority": "medium",
+      "enabled": false
     },
     {
       "id": "R8",
@@ -56,7 +60,8 @@
       "url": "https://eparchiya-viborg.ru/feed",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "medium"
+      "priority": "medium",
+      "enabled": false
     },
     {
       "id": "R9",
@@ -64,7 +69,8 @@
       "url": "https://gatchinaeparhia.ru/feed/",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "medium"
+      "priority": "medium",
+      "enabled": false
     },
     {
       "id": "R10",
@@ -72,7 +78,8 @@
       "url": "https://www.tikhvin-eparhia.ru/novosti?format=feed&type=rss",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "medium"
+      "priority": "medium",
+      "enabled": false
     },
     {
       "id": "R11",
@@ -80,7 +87,8 @@
       "url": "https://nne.ru/news/feed/",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "high"
+      "priority": "high",
+      "enabled": false
     },
     {
       "id": "R12",
@@ -88,7 +96,8 @@
       "url": "https://rostoveparhia.ru/feed/",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "high"
+      "priority": "high",
+      "enabled": false
     },
     {
       "id": "R13",
@@ -96,7 +105,8 @@
       "url": "https://ekaterinburg-eparhia.ru/news/feed",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "high"
+      "priority": "high",
+      "enabled": false
     },
     {
       "id": "R14",
@@ -109,7 +119,8 @@
         "categories": [
           "Новости Казанской епархии"
         ]
-      }
+      },
+      "enabled": false
     },
     {
       "id": "R15",
@@ -137,7 +148,8 @@
       "url": "https://omsk-eparhiya.ru/feed",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "high"
+      "priority": "high",
+      "enabled": false
     },
     {
       "id": "R18",
@@ -154,7 +166,8 @@
       "url": "https://kerpc.ru/feed",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "high"
+      "priority": "high",
+      "enabled": false
     },
     {
       "id": "R20",
@@ -173,7 +186,8 @@
       "url": "https://tagileparhiya.ru/feed/",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "medium"
+      "priority": "medium",
+      "enabled": false
     },
     {
       "id": "R22",
@@ -181,7 +195,8 @@
       "url": "https://www.pravperm.ru/feed/",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "medium"
+      "priority": "medium",
+      "enabled": false
     },
     {
       "id": "R23",
@@ -198,7 +213,8 @@
       "url": "https://blagos.ru/rss.xml",
       "jurisdiction": "ROC",
       "country": "RU",
-      "priority": "medium"
+      "priority": "medium",
+      "enabled": false
     },
     {
       "id": "R25",
@@ -241,6 +257,20 @@
       "priority": "high",
       "proxy": true,
       "enabled": false
+    },
+    {
+      "id": "R27",
+      "name": "Журнал ФОМА",
+      "url": "https://foma.ru/feed",
+      "jurisdiction": "ROC",
+      "country": "RU",
+      "priority": "high",
+      "filters": {
+        "categories": [
+          "Событие",
+          "Какой сегодня праздник"
+        ]
+      }
     }
   ]
 }

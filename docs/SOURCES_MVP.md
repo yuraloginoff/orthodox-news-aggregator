@@ -47,9 +47,11 @@ Comments: \
 |---|----------|------|-----|-----|-----------|
 | R25 | Патриархия.ru | https://patriarchia.ru/news/ | https://api.patriarchia.ru/v1/rss/news | RSS | high |
 | R26 | Православие.ру | https://pravoslavie.ru/24/ | https://pravoslavie.ru/xml/full.xml (3) | RSS | high |
+| R27 | Фома | https://foma.ru/novosti | https://foma.ru/feed (4) | RSS | high |
 
 Comments: \
 (3) filter RSS by field `<category>Новости</category>`
+(4) filter RSS by field `<category>Событие</category>`
 
 ## Украина
 
