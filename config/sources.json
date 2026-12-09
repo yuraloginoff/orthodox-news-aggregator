@@ -245,7 +245,7 @@
       "country": "UA",
       "region": "Украина",
       "priority": "high",
-      "proxy": true
+      "proxy": false
     },
     {
       "id": "MD1",
@@ -255,7 +255,7 @@
       "country": "MD",
       "region": "Молдова",
       "priority": "high",
-      "proxy": true,
+      "proxy": false,
       "enabled": false
     },
     {
