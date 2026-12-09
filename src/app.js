@@ -286,6 +286,8 @@ async function runParsingCycle() {
   const items = await fetchAllSources(sources);
   let inserted = 0;
   let skipped = 0;
+  let sentToTelegram = 0;
+
   for (const item of items) {
     const moderationStatus = item.sourceId === 'UA3' ? 'pending' : 'approved';
     const result = await pool.query(
@@ -295,14 +297,44 @@ async function runParsingCycle() {
       [item.sourceId, item.title, item.link, item.pubDate, item.description, item.imgUrl || null,
        item.jurisdiction || null, item.country || null, new Date().toISOString(), moderationStatus]
     );
+
     if (result.rowCount > 0) {
       inserted++;
+
+      // Авто-отправка в Telegram для одобренных новостей (не UA3)
+      if (moderationStatus === 'approved') {
+        try {
+          const sourceInfo = sourceInfoById[item.sourceId] || { requiresProxy: false };
+          const telegramResult = await sendNewsToTelegram({
+            id: result.rows[0].id,
+            title: item.title,
+            text: item.description,
+            link: item.link,
+            sourceName: item.sourceName,
+            sourceRegion: sourceInfo.region,
+            imageUrl: item.imgUrl || null,
+            imageRequiresProxy: sourceInfo.requiresProxy,
+          });
+
+          if (telegramResult.ok) {
+            await pool.query(
+              'UPDATE news SET sent_to_telegram = 1, sent_at = $1 WHERE id = $2',
+              [new Date().toISOString(), result.rows[0].id]
+            );
+            sentToTelegram++;
+          } else {
+            logger.warn(`Failed to send news ${result.rows[0].id} to Telegram: ${telegramResult.error}`);
+          }
+        } catch (err) {
+          logger.error(`Error sending news ${result.rows[0].id} to Telegram: ${err.message}`);
+        }
+      }
     } else {
       skipped++;
     }
   }
 
-  logger.info(`Parsing cycle finished: ${items.length} items fetched, ${inserted} new, ${skipped} skipped`);
+  logger.info(`Parsing cycle finished: ${items.length} items fetched, ${inserted} new, ${skipped} skipped, ${sentToTelegram} sent to Telegram`);
 }
 
 // ========================
