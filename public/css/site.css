@@ -139,7 +139,8 @@ h2,
 h3,
 .news-card__title,
 .empty-state h3,
-.error-state h3 {
+.error-state h3,
+.logo-wrap {
   font-family: var(--font-display);
   font-optical-sizing: auto;
 }
@@ -229,7 +230,7 @@ header {
 }
 
 .logo-wrap {
-  padding: 0;
+  padding: var(--space-3) 0;
   font-weight: 600;
   font-size: var(--text-lg);
   line-height: 1;
@@ -251,7 +252,7 @@ header {
 .header__links {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .nav-link {
@@ -291,7 +292,7 @@ header {
 }
 
 .theme-toggle {
-  width: 40px;
+  width: 30px;
   height: 40px;
   border-radius: var(--radius-full);
   display: flex;
@@ -307,8 +308,8 @@ header {
 }
 
 .theme-toggle svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .breadcrumbs {
