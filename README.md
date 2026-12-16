@@ -49,6 +49,15 @@ News are stored in `data/news.db` (SQLite).
 
 Logs are written to `logs/parser.log`.
 
+## TODO
+
+- https://bogoslov.ru/news
+- https://yuraloginoff.github.io/feeds/litva.xml
+
+## Changelog
+
+
+
 ## License
 
 MIT
