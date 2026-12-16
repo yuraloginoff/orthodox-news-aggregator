@@ -5,3 +5,6 @@ logs/
 *.log
 *.db
 .DS_Store
+.gigaide
+.gigacode_vsc
+.idea
