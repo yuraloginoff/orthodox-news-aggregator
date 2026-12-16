@@ -271,6 +271,16 @@
           "Какой сегодня праздник"
         ]
       }
+    },
+    {
+      "id": "LT1",
+      "name": "Литовская Православная Церковь",
+      "url": "https://yuraloginoff.github.io/feeds/litva.xml",
+      "jurisdiction": "ROC",
+      "country": "LT",
+      "region": "Литва",
+      "priority": "high",
+      "proxy": false
     }
   ]
 }
