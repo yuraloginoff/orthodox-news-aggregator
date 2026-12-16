@@ -172,9 +172,14 @@ function getTextValue(val) {
   if (!val) return '';
   if (typeof val === 'string') return val;
   if (typeof val === 'object') {
-    // Объект с текстом в поле _ или $._
+    // Атрибуты XML — приоритет: href, url, src
+    if (val.$) {
+      if (val.$.href) return val.$.href;
+      if (val.$.url) return val.$.url;
+      if (val.$.src) return val.$.src;
+    }
+    // Текст в поле _
     if (val._ !== undefined) return val._;
-    if (val.$ && val.$.text !== undefined) return val.$.text;
     // Если объект — берём первое значение
     const keys = Object.keys(val).filter(k => k !== '$');
     if (keys.length > 0) return getTextValue(val[keys[0]]);
@@ -183,9 +188,17 @@ function getTextValue(val) {
   return '';
 }
 
+function getLinkValue(item) {
+  if (!item.link) return '';
+  const link = item.link[0] || item.link;
+  if (typeof link === 'string') return link;
+  if (link && link.$) return link.$.href || link.$.url || '';
+  return '';
+}
+
 function normalizeItem(item, source) {
   const title = getTextValue(item.title) || '';
-  const link = getTextValue(item.link) || '';  
+  const link = getLinkValue(item) || '';
   const pubDate = item.pubDate || item.updated || '';
   
   // Atom: <content type="html"> или RSS: <description>
