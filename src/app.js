@@ -25,6 +25,7 @@ const PORT = process.env.ADMIN_PORT || 3001;
 const ADMIN_USER = process.env.ADMIN_USER || 'glas';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const CRON_SCHEDULE = process.env.PARSER_CRON_SCHEDULE || '0 * * * *';
+const TELEGRAM_AUTO_SEND = process.env.TELEGRAM_AUTO_SEND !== 'false';
 
 // ========================
 // Parser helpers
@@ -160,15 +161,40 @@ function extractImageFromItem(item, description, sourceUrl) {
   return normalizeImageUrl(rawUrl, sourceUrl);
 }
 
+/**
+ * Извлекает текстовое значение из XML-узла.
+ * xml2js с explicitCharkey: false возвращает:
+ * - строку: <title>текст</title>
+ * - объект с _: <title type="html">текст</title>
+ * - массив: несколько значений
+ */
+function getTextValue(val) {
+  if (!val) return '';
+  if (typeof val === 'string') return val;
+  if (typeof val === 'object') {
+    // Объект с текстом в поле _ или $._
+    if (val._ !== undefined) return val._;
+    if (val.$ && val.$.text !== undefined) return val.$.text;
+    // Если объект — берём первое значение
+    const keys = Object.keys(val).filter(k => k !== '$');
+    if (keys.length > 0) return getTextValue(val[keys[0]]);
+  }
+  if (Array.isArray(val)) return getTextValue(val[0]);
+  return '';
+}
+
 function normalizeItem(item, source) {
-  const title = item.title ? item.title[0] : '';
-  const link = item.link ? (item.link[0].href || item.link[0]) : '';
+  const title = getTextValue(item.title) || '';
+  const link = getTextValue(item.link) || '';  
   const pubDate = item.pubDate || item.updated || '';
-  const rawDescription = item.description ? item.description[0] : '';
+  
+  // Atom: <content type="html"> или RSS: <description>
+  const rawDescription = getTextValue(item.content) || getTextValue(item.description) || '';
+  
   const imgUrl = extractImageFromItem(item, rawDescription, source.url);
   const plainText = truncateText(htmlToPlainText(rawDescription));
   const category = item.category
-    ? (Array.isArray(item.category) ? item.category.map(c => c._ || c) : [item.category])
+    ? (Array.isArray(item.category) ? item.category.map(c => getTextValue(c)) : [getTextValue(item.category)])
     : [];
 
   return {
@@ -302,7 +328,7 @@ async function runParsingCycle() {
       inserted++;
 
       // Авто-отправка в Telegram для одобренных новостей (не UA3)
-      if (moderationStatus === 'approved') {
+      if (TELEGRAM_AUTO_SEND && moderationStatus === 'approved') {
         try {
           const sourceInfo = sourceInfoById[item.sourceId] || { requiresProxy: false };
           const telegramResult = await sendNewsToTelegram({
