@@ -170,21 +170,30 @@ function extractImageFromItem(item, description, sourceUrl) {
  */
 function getTextValue(val) {
   if (!val) return '';
+
+  // Строка — сразу возвращаем
   if (typeof val === 'string') return val;
+
+  // Массив — берём первый элемент
+  if (Array.isArray(val)) return getTextValue(val[0]);
+
+  // Объект
   if (typeof val === 'object') {
-    // Атрибуты XML — приоритет: href, url, src
-    if (val.$) {
+    // 1. Сначала проверяем атрибуты XML (href, url, src)
+    if (val.$ && typeof val.$ === 'object') {
       if (val.$.href) return val.$.href;
       if (val.$.url) return val.$.url;
       if (val.$.src) return val.$.src;
     }
-    // Текст в поле _
-    if (val._ !== undefined) return val._;
-    // Если объект — берём первое значение
+
+    // 2. Затем текст из поля _
+    if (val._ !== undefined && val._ !== null) return val._;
+
+    // 3. Иначе берём первое не-атрибутное поле
     const keys = Object.keys(val).filter(k => k !== '$');
     if (keys.length > 0) return getTextValue(val[keys[0]]);
   }
-  if (Array.isArray(val)) return getTextValue(val[0]);
+
   return '';
 }
 
@@ -200,10 +209,10 @@ function normalizeItem(item, source) {
   const title = getTextValue(item.title) || '';
   const link = getLinkValue(item) || '';
   const pubDate = item.pubDate || item.updated || '';
-  
+
   // Atom: <content type="html"> или RSS: <description>
   const rawDescription = getTextValue(item.content) || getTextValue(item.description) || '';
-  
+
   const imgUrl = extractImageFromItem(item, rawDescription, source.url);
   const plainText = truncateText(htmlToPlainText(rawDescription));
   const category = item.category
